@@ -44,7 +44,7 @@ export default function ProductRow({ categoryName, products }: ProductRowProps) 
     if (!price) return "Price not available"
     return price
   }
-  const formatRating = (rating: string | null) => {
+  const formatRating = (rating: string | null | undefined) => {
     if (!rating) return null
     return Number.parseFloat(rating)
   }

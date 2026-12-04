@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter, useSearchParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -12,10 +12,8 @@ import Footer from "@/components/ui/footer"
 import { NavAttraction } from "@/components/nav-ui/nav-attraction"
 import { LocateIcon, LocateFixedIcon } from "lucide-react"
 import Image from "next/image"
-import { useState, useMemo, useEffect } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
-import { AttractionFilter } from "@/components/attraction-ui/filter-ui"
-import { AttractionPopular } from "@/components/attraction-ui/popular-ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -180,15 +178,9 @@ const attractions: Attraction[] = [
   },
 ]
 
-interface AttractionPageProps {
-  params: {
-    slug: string
-  }
-}
-
-export default function AttractionSearchPage({ params }: AttractionPageProps) {
+export default function AttractionSearchPage() {
  const searchParams = useSearchParams()
-   const router = useRouter()
+   const params = useParams<{ search: string }>()
    const [isClient, setIsClient] = useState(false)
  
    const initialDestination = searchParams.get("toWhere") ?? "Miami – All airports"
@@ -199,19 +191,15 @@ export default function AttractionSearchPage({ params }: AttractionPageProps) {
    const [toAirport, setToAirport] = useState(initialDestination)
    const [passengers, setPassengers] = useState(initialPassengers)
 
-  // Initialize searchTerm from params.slug
-  // const [searchTerm, setSearchTerm] = useState(params.slug.replace(/-/g, " "))
- 
    useEffect(() => {
      setIsClient(true)
-    //  setSearchTerm(params.slug.replace(/-/g, " "))
      const dest = searchParams.get("toWhere")
      if (dest && dest !== toAirport) setToAirport(dest)
      const from = searchParams.get("fromWhere")
      if (from && from !== fromAirport) setFromAirport(from)
      const pax = searchParams.get("passengers")
      if (pax && pax !== passengers) setPassengers(pax)
-   }, [searchParams, toAirport, fromAirport, passengers,params.slug])
+   }, [searchParams, toAirport, fromAirport, passengers])
  
   const [filters, setFilters] = useState<FilterState>({
     categories: [],
@@ -231,50 +219,6 @@ export default function AttractionSearchPage({ params }: AttractionPageProps) {
   ]
 
   // Get unique values for filters
-  const uniqueCategories = useMemo(() => {
-    return [...new Set(attractions.map((a) => a.category))]
-  }, [attractions])
-
-  const uniqueRegions = useMemo(() => {
-    return [...new Set(attractions.map((a) => a.region))]
-  }, [attractions])
-
-  const uniqueDifficulties = useMemo(() => {
-    return [...new Set(attractions.map((a) => a.difficulty))]
-  }, [attractions])
-
-  // Static filter options for features not in data structure
-  const showResultsWithOptions = [
-    { id: "free-cancellation", label: "Free cancellation", total: 45 },
-    { id: "skip-the-line", label: "Skip the line", total: 32 },
-    { id: "audio-guide", label: "Audio guide", total: 28 },
-    { id: "group-discount", label: "Group discount", total: 15 },
-    { id: "wheelchair-accessible", label: "Wheelchair accessible", total: 22 },
-  ]
-
-  const reviewScoreOptions = [
-    { id: "excellent", label: "Excellent: 9+", total: 25 },
-    { id: "very-good", label: "Very good: 8+", total: 38 },
-    { id: "good", label: "Good: 7+", total: 42 },
-    { id: "fair", label: "Fair: 6+", total: 48 },
-  ]
-
-  const timeOfDayOptions = [
-    { id: "morning", label: "Morning (6AM - 12PM)", total: 35 },
-    { id: "afternoon", label: "Afternoon (12PM - 6PM)", total: 42 },
-    { id: "evening", label: "Evening (6PM - 10PM)", total: 28 },
-    { id: "night", label: "Night (10PM - 6AM)", total: 12 },
-  ]
-
-  const languageOptions = [
-    { id: "english", label: "English", total: 48 },
-    { id: "spanish", label: "Spanish", total: 32 },
-    { id: "french", label: "French", total: 28 },
-    { id: "german", label: "German", total: 25 },
-    { id: "italian", label: "Italian", total: 22 },
-    { id: "chinese", label: "Chinese", total: 18 },
-  ]
-
   // Filter and sort attractions based on tab selection
   const getFilteredAttractions = (sortType: string) => {
     const filtered = attractions.filter((attraction) => {
@@ -318,13 +262,6 @@ export default function AttractionSearchPage({ params }: AttractionPageProps) {
     return filtered
   }
 
-  // const handleFilterChange = (filterType: keyof FilterState, value: any) => {
-  //   setFilters((prev) => ({
-  //     ...prev,
-  //     [filterType]: value,
-  //   }))
-  // }
-
   if (!isClient) {
     return <AttractionLoading />
   }
@@ -350,10 +287,10 @@ export default function AttractionSearchPage({ params }: AttractionPageProps) {
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink
-                    href={`/attraction/${params.slug}`}
+                    href={`/attractions/${params.search}`}
                     className="text-base font-bold text-blue-600 hover:text-blue-800"
                   >
-                    {params.slug}
+                    {params.search}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
               </BreadcrumbList>
@@ -569,7 +506,6 @@ export default function AttractionSearchPage({ params }: AttractionPageProps) {
                           </p>
                           <Button
                             onClick={() => {
-                              setSearchTerm("")
                               setFilters({
                                 categories: [],
                                 regions: [],

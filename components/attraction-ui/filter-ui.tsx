@@ -39,8 +39,9 @@ export function AttractionFilter({ items, selectedItems, onSelectionChange }: Fi
   // Watch for changes and notify parent
   useEffect(() => {
     const subscription = form.watch((value) => {
-      if (value.items) {
-        onSelectionChange(value.items)
+      const selectedItems = value.items
+      if (selectedItems?.every((item): item is string => typeof item === "string")) {
+        onSelectionChange(selectedItems)
       }
     })
     return () => subscription.unsubscribe()

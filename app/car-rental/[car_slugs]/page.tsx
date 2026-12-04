@@ -59,21 +59,7 @@ const taxiOptions = [
   },
 ]
 
-interface CarRentalProps {
-  params: {
-    car_slugs: string
-  }
-}
-
-export default function CarSearchPage({ params }: CarRentalProps) {
-  const {car_slugs} = params
-
-  const car= car_slugs
-  .replace(/-/g, '')
-  .split('')
-  .map((word)=>word.charAt(0).toUpperCase() + word.slice(21))
-  .join('')
-
+export default function CarSearchPage() {
   const searchParams = useSearchParams()
   const [isClient, setIsClient] = useState(false)
 

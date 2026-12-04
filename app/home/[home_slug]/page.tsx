@@ -11,12 +11,6 @@ import { Card } from '@/components/ui/card';
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-interface PageProps {
-  params: {
-    search: string
-  }
-}
-
 const priceCategories = [
   { title: "Our top picks", id: "Our top picks" },
   { title: "Hotel & Apartment", id: "Hotel and Apartment" },
@@ -25,7 +19,7 @@ const priceCategories = [
   { title: "Stand Space", id: "Stand Space" },
 ]
 
-function Page({ params }: PageProps) {
+function Page() {
   const searchParams = useSearchParams() 
   const router = useRouter() 
   const [isClient, setIsClient] = useState(false) 

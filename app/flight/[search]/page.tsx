@@ -102,96 +102,9 @@ const mockFlights = [
 ]
 
 /* -------------------------------------------------------------------------- */
-/*                          MOCK DESTINATION / ROUTE TABS                     */
-/* -------------------------------------------------------------------------- */
-const attractionsByRegion: Record<
-  string,
-  {
-    id: string
-    name: string
-    description: string
-    image: string
-    rating: number
-    reviews: number
-    price: string
-  }[]
-> = {
-  "Flights to Popular Destination": [
-    {
-      id: "new-york",
-      name: "New York City",
-      description: "The city that never sleeps. Explore iconic landmarks and vibrant neighborhoods.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.8,
-      reviews: 12_345,
-      price: "$300",
-    },
-    {
-      id: "paris",
-      name: "Paris",
-      description: "The city of love and lights. Discover romantic avenues and exquisite cuisine.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.7,
-      reviews: 9_876,
-      price: "$450",
-    },
-  ],
-  "Popular Flights Routes": [
-    {
-      id: "london-dubai",
-      name: "London → Dubai",
-      description: "A popular route for business and leisure travellers, connecting two global hubs.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.5,
-      reviews: 5_678,
-      price: "$600",
-    },
-  ],
-  "Popular Airlines": [
-    {
-      id: "turkish-airlines",
-      name: "Turkish Airlines",
-      description: "Award-winning airline with a vast network, known for its excellent service.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.9,
-      reviews: 20_000,
-      price: "$700",
-    },
-  ],
-  "Popular Airports": [
-    {
-      id: "dxb",
-      name: "Dubai International Airport (DXB)",
-      description: "One of the busiest airports in the world, a major hub for international travel.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.6,
-      reviews: 15_000,
-      price: "$100",
-    },
-  ],
-  "Cheap Flights to Countries": [
-    {
-      id: "thailand",
-      name: "Thailand",
-      description: "Affordable flights to beautiful beaches and vibrant culture.",
-      image: "/placeholder.svg?height=400&width=400",
-      rating: 4.7,
-      reviews: 10_000,
-      price: "$500",
-    },
-  ],
-}
-
-/* -------------------------------------------------------------------------- */
 /*                               PAGE COMPONENT START                         */
 /* -------------------------------------------------------------------------- */
-interface PageProps {
-  params: {
-    search: string
-  }
-}
-
-export default function FlightSearchPage({ params }: PageProps) {
+export default function FlightSearchPage() {
   const searchParams = useSearchParams()
   const [isClient, setIsClient] = useState(false)
   const initialDestination = searchParams.get("toWhere") ?? "Miami – All airports" // Corrected param name
@@ -440,7 +353,7 @@ export default function FlightSearchPage({ params }: PageProps) {
                               </DialogTitle>
                             </DialogHeader>
                             <div className="min-h-0 gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden">
-                            <FlightDetails f={f} /></div>
+                            <FlightDetails {...f} /></div>
                             <DialogFooter className="flex flex-row items-center space-x-4 justify-items-end">
                               <div className="flex-col">
                                 <h4 className="text-blue-500 font-bold text-xl">{f.price}</h4>

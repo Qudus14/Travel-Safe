@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react";
+import React from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from "../ui/card";
 import {
@@ -9,7 +9,6 @@ import {
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-	type CarouselApi,
 } from "@/components/ui/carousel";
 import Image from "next/image";
 import { Progress } from "../ui/progress";
@@ -18,8 +17,6 @@ export function GuestReview() {
 	const plugin = React.useRef(
 		Autoplay({ delay: 2000, stopOnInteraction: true })
 	);
-	const [api, setApi] = useState<CarouselApi>();
-
 	return (
 		<div className="flex-col h-full bg-slate-100 md:py-7 py-3 md:p-4 p-2 md:px-14 px-5">
 			<div className=" flex items-center space-x-2 py-2">
@@ -113,7 +110,6 @@ export function GuestReview() {
 				</p>
 				<Carousel
 					plugins={[plugin.current]}
-					setApi={setApi}
 					onMouseEnter={plugin.current.stop}
 					onMouseLeave={plugin.current.reset}
 					className="w-full relative py-1">

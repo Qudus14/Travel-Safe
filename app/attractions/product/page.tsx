@@ -36,33 +36,7 @@ import {
 } from "@/components/ui/drawer";
 import { Separator } from "@/components/ui/separator";
 
-interface Attraction {
-	id: string;
-	slug: string;
-	name: string;
-	description: string;
-	image: string;
-	rating: number;
-	reviews: number;
-	price: string;
-	location: string;
-	category: string;
-	region: string;
-	fullDescription: string;
-	highlights: string[];
-	duration: string;
-	difficulty: string;
-	bestTimeToVisit: string;
-	included: string[];
-}
-
-interface AttractionPageProps {
-	params: {
-		slug: string;
-	};
-}
-
-function AttractionsProductPage({ params }: AttractionPageProps) {
+function AttractionsProductPage() {
 	const invoices = [
 		{
 			invoice: "How to find the cheapest flights?",
@@ -106,9 +80,9 @@ function AttractionsProductPage({ params }: AttractionPageProps) {
 						<BreadcrumbSeparator />
 						<BreadcrumbItem>
 							<BreadcrumbLink
-								href={`/attraction/${params.slug}`}
+								href="/attractions"
 								className="text-base font-bold text-blue-600 hover:text-blue-800">
-								{params.slug}
+								Attraction details
 							</BreadcrumbLink>
 						</BreadcrumbItem>
 					</BreadcrumbList>

@@ -6,6 +6,7 @@ import { z } from "zod"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form"
 import { Switch } from "../ui/switch"
+import { useToast } from "@/hooks/use-toast"
 
 
 const items = [
@@ -48,6 +49,7 @@ const FormSchema = z.object({
 })
 
 export function FilterBy() {
+  const { toast } = useToast()
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
     defaultValues: {

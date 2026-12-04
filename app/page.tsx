@@ -1,8 +1,8 @@
 "use client"
 import Footer from "@/components/ui/footer";
-import HomePage from "@/app/home/page";
 import Loading from "./loading";
 import { useEffect, useState } from "react";
+import HomePage from "./home/page";
 
 export default function Home() {
    const [isClient, setIsClient] = useState(false)
@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <>
     <div className="px-3">
-      <HomePage/>
+      <HomePage />
     </div>
     <Footer/>
     </>

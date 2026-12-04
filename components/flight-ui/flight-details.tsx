@@ -23,7 +23,7 @@ interface FlightDetailsProps {
 	features: string[];
 }
 
-function FlightDetails({ f }: FlightDetailsProps) {
+function FlightDetails(f: FlightDetailsProps) {
 	return (
 		<div>
 			<div className="flex flex-col md:flex-row items-center">

@@ -32,7 +32,6 @@ interface Attraction {
 
 interface AttractionSearchProps {
   attractions: Attraction[]
-  currentSlug?: string
 }
 
 interface FilterState {
@@ -46,7 +45,7 @@ interface FilterState {
   priceRange: [number, number]
 }
 
-function AttractionSearch({ attractions, currentSlug }: AttractionSearchProps) {
+function AttractionSearch({ attractions }: AttractionSearchProps) {
   const [searchTerm, setSearchTerm] = useState("")
   const [filters, setFilters] = useState<FilterState>({
     categories: [],
@@ -157,7 +156,10 @@ function AttractionSearch({ attractions, currentSlug }: AttractionSearchProps) {
     return filtered
   }
 
-  const handleFilterChange = (filterType: keyof FilterState, value: any) => {
+  const handleFilterChange = <K extends keyof FilterState>(
+    filterType: K,
+    value: FilterState[K]
+  ) => {
     setFilters((prev) => ({
       ...prev,
       [filterType]: value,
